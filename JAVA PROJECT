@@ -1,56 +1,9 @@
 import java.util.Scanner;
 
-class User {
-    private String username;
-
-    public User(String username) {
-        this.username = username;
-    }
-
-    public String getUsername() {
-        return username;
-    }
-}
-
-class Message {
-    private User sender;
-    private String content;
-
-    public Message(User sender, String content) {
-        this.sender = sender;
-        this.content = content;
-    }
-
-    public String toString() {
-        return sender.getUsername() + ": " + content;
-    }
-}
-
-class ChatRoom {
-    private Message[] messages;
-    private int count;
-
-    public ChatRoom(int capacity) {
-        messages = new Message[capacity];
-        count = 0;
-    }
-
-    public void sendMessage(User user, String text) {
-        if (count < messages.length) {
-            messages[count++] = new Message(user, text);
-        }
-    }
-
-    public void displayChatHistory() {
-        System.out.println("\nChat History:");
-        for (int i = 0; i < count; i++) {
-            System.out.println(messages[i]);
-        }
-    }
-}
-
 public class Solution {
+
     public static void main(String[] args) {
+
         Scanner sc = new Scanner(System.in);
 
         ChatRoom room = new ChatRoom(100);
@@ -67,7 +20,9 @@ public class Solution {
         }
 
         while (true) {
+
             for (int i = 0; i < n; i++) {
+
                 System.out.print(users[i].getUsername() + ": ");
                 String msg = sc.nextLine();
 
@@ -79,6 +34,64 @@ public class Solution {
 
                 room.sendMessage(users[i], msg);
             }
+        }
+    }
+}
+
+
+class User {
+
+    private String username;
+
+    public User(String username) {
+        this.username = username;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+}
+
+
+class Message {
+
+    private User sender;
+    private String content;
+
+    public Message(User sender, String content) {
+        this.sender = sender;
+        this.content = content;
+    }
+
+    public String toString() {
+        return sender.getUsername() + ": " + content;
+    }
+}
+
+
+class ChatRoom {
+
+    private Message[] messages;
+    private int count;
+
+    public ChatRoom(int capacity) {
+        messages = new Message[capacity];
+        count = 0;
+    }
+
+    public void sendMessage(User user, String text) {
+
+        if (count < messages.length) {
+            messages[count++] = new Message(user, text);
+        }
+    }
+
+    public void displayChatHistory() {
+
+        System.out.println("\nChat History:");
+
+        for (int i = 0; i < count; i++) {
+            System.out.println(messages[i]);
         }
     }
 }
