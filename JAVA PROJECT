@@ -1,79 +1,59 @@
-public import java.util.Scanner;
-import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
-
+import java.util.Scanner;
 
 class User {
     private String username;
-    private boolean isOnline;
 
     public User(String username) {
         this.username = username;
-        this.isOnline = true;
     }
 
     public String getUsername() {
         return username;
-    }
-
-    public boolean isOnline() {
-        return isOnline;
     }
 }
 
 class Message {
     private User sender;
     private String content;
-    private String timestamp;
 
     public Message(User sender, String content) {
         this.sender = sender;
         this.content = content;
-
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("hh:mm a");
-        this.timestamp = LocalTime.now().format(formatter);
     }
 
     public String toString() {
-        return "[" + timestamp + "] " + sender.getUsername() + ": " + content;
+        return sender.getUsername() + ": " + content;
     }
 }
 
-
 class ChatRoom {
-    private String roomName;
     private Message[] messages;
-    private int messageCount;
+    private int count;
 
-    public ChatRoom(String roomName, int capacity) {
-        this.roomName = roomName;
+    public ChatRoom(int capacity) {
         messages = new Message[capacity];
-        messageCount = 0;
+        count = 0;
     }
 
     public void sendMessage(User user, String text) {
-        if (messageCount < messages.length) {
-            messages[messageCount] = new Message(user, text);
-            messageCount++;
-        } else {
-            System.out.println("Chat room is full!");
+        if (count < messages.length) {
+            messages[count++] = new Message(user, text);
         }
     }
 
     public void displayChatHistory() {
-        System.out.println("\n--- Chat History (" + roomName + ") ---");
-        for (int i = 0; i < messageCount; i++) {
+        System.out.println("\nChat History:");
+        for (int i = 0; i < count; i++) {
             System.out.println(messages[i]);
         }
     }
 }
 
-
-public class ChatApplication {
+public class Solution {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        ChatRoom room = new ChatRoom("General", 100);
+        ChatRoom room = new ChatRoom(100);
 
         System.out.print("Enter number of users: ");
         int n = sc.nextInt();
@@ -83,11 +63,8 @@ public class ChatApplication {
 
         for (int i = 0; i < n; i++) {
             System.out.print("Enter username: ");
-            String name = sc.nextLine();
-            users[i] = new User(name);
+            users[i] = new User(sc.nextLine());
         }
-
-        System.out.println("\nStart chatting (type 'exit' to stop):");
 
         while (true) {
             for (int i = 0; i < n; i++) {
@@ -96,6 +73,7 @@ public class ChatApplication {
 
                 if (msg.equalsIgnoreCase("exit")) {
                     room.displayChatHistory();
+                    sc.close();
                     return;
                 }
 
@@ -103,6 +81,4 @@ public class ChatApplication {
             }
         }
     }
-} {
-    
 }
